@@ -1,5 +1,7 @@
 # Navigation Perception: Object Detection + Distance Estimation on the Edge
 
+**Author:** Shivam Rupesh Bhujbal · Machine Learning assignment for ERIC Robotics · [Contact](#8-contact)
+
 A camera-based perception module for a small ground robot. It:
 
 - **detects cones, barriers (road barricades) and stop signs**, plus **pedestrians**;
@@ -39,6 +41,7 @@ The detector is **YOLO26** (Ultralytics) in two sizes: **n** (nano, 2.5 M parame
 5. [Limitations and next steps](#5-limitations-and-next-steps)
 6. [Acknowledgements](#6-acknowledgements)
 7. [Use of AI and my role](#7-use-of-ai-and-my-role)
+8. [Contact](#8-contact)
 
 ---
 
@@ -416,6 +419,8 @@ This work builds on the following open datasets and tools. We thank their author
 - **NVIDIA TensorRT and JetPack**;
 - **Kaggle**, for the GPU time used for training.
 
+Thanks also to **ERIC Robotics** for setting this assignment and for the opportunity.
+
 
 ## 7. Use of AI and my role
 
@@ -434,3 +439,12 @@ This work builds on the following open datasets and tools. We thank their author
 - checked the results at each step and decided what to fix next.
 
 All numbers in this README come from real runs on Kaggle, my laptop and the Jetson; their logs and reports are in `results/`.
+
+---
+
+## 8. Contact
+
+- **Name:** Shivam Rupesh Bhujbal
+- **Phone:** +91 9421398207
+- **Email:** shivamopentoall10@gmail.com
+- **GitHub:** [shivambhujbal](https://github.com/shivambhujbal)

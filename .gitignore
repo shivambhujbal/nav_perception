@@ -1,0 +1,23 @@
+# Data and local-only material (not published)
+datasets/
+local_only/
+README_LOCAL.md
+
+# Python / tooling
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Model files: device-specific or large exports stay local
+*.onnx
+*.engine
+*.cache
+model_weights/*_openvino_model/
+!model_weights/*_openvino_int8_384x640_openvino_model/
+
+# Outputs of new runs (published results live in results/ subfolders)
+runs/
+results/inference/
+results/comparisons/
+results/distance_check/

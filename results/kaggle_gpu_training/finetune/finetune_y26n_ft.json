@@ -1,0 +1,36 @@
+{
+  "start": "/kaggle/input/datasets/thespy007/nav4ft-addon/start_weights/y26n.pt",
+  "best": "/kaggle/working/nav-perception/runs/detect/runs/y26n_ft/weights/best.pt",
+  "before": {
+    "general test (nav4, missing people added)": {
+      "mAP50": 0.6431,
+      "mAP50_95": 0.3719,
+      "cone": 0.4417,
+      "barrier": 0.4425,
+      "stop_sign": 0.3214,
+      "pedestrian": 0.282
+    },
+    "track test (held-out video)": {
+      "mAP50": 0.5043,
+      "mAP50_95": 0.3542,
+      "barrier": 0.5395,
+      "pedestrian": 0.169
+    }
+  },
+  "after": {
+    "general test (nav4, missing people added)": {
+      "mAP50": 0.6308,
+      "mAP50_95": 0.3611,
+      "cone": 0.4419,
+      "barrier": 0.4401,
+      "stop_sign": 0.2701,
+      "pedestrian": 0.2925
+    },
+    "track test (held-out video)": {
+      "mAP50": 0.8278,
+      "mAP50_95": 0.6187,
+      "barrier": 0.6806,
+      "pedestrian": 0.5568
+    }
+  }
+}

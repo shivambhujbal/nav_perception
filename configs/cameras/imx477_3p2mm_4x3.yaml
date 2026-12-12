@@ -1,0 +1,28 @@
+# Sony IMX477 (Raspberry Pi HQ Camera) + Arducam 3.2 mm CS lens (CS1Z320M12), from the datasheets.
+# Sensor: 4056x3040 active pixels, 1.55 um pitch (6.29 x 4.71 mm, 1/2.3").
+# f_px = 3.2 mm / 0.00155 mm = 2064.5 px at the full 4056x3040 array
+#      -> 326 px at 640x480, 652 px at 1280x960 (rescaled automatically).
+#
+# Use this file for 4:3 capture modes that see the whole sensor
+# (Jetson 4032x3040 mode, or any resize of it such as 1280x960 or 640x480).
+# For 16:9 modes (3840x2160, 1920x1080, 1280x720) use imx477_3p2mm_16x9.yaml.
+#
+# Do NOT use the lens's 120 deg HFoV here: a pinhole model with 120 deg gives
+# 1170 px, 43% too short. A pinhole 3.2 mm lens on this sensor would see only 89 deg;
+# the extra field of view comes from strong barrel (fisheye-like) distortion.
+# That distortion is modelled below (dist_model / dist_coeffs), so boxes near the
+# edges are corrected before the distance formulas. For best accuracy, calibrate:
+# scripts/calibrate_camera.py --model auto.
+reference_width: 4056
+reference_height: 3040
+focal_length_mm: 3.2
+pixel_size_um: 1.55
+# Lens distortion, estimated from the two datasheet numbers (no calibration yet):
+# a distortion-free 3.2 mm lens would see 89 deg, the datasheet says 120 deg. A fisheye
+# model theta_d = theta * (1 + k1 * theta^2) with k1 = -0.0565 gives exactly 120 deg
+# across the 4056 px sensor at f = 3.2 mm, and matches the pinhole near the centre.
+# This is an estimate of the real lens: a chessboard calibration replaces it.
+dist_model: fisheye
+dist_coeffs: [-0.0565, 0.0, 0.0, 0.0]
+height_m: 1.46      # measured: lens centre 146 cm above the ground
+pitch_deg: 0.0      # measured: camera level (not tilted down)

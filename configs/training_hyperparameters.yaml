@@ -1,0 +1,22 @@
+# Fine-tuning hyper-parameters (passed straight to Ultralytics model.train()).
+# Transfer learning: start from COCO-pretrained YOLO26 weights.
+model: yolo26n.pt        # n = edge target; also train yolo26s.pt for the "backbone size" comparison
+epochs: 80
+imgsz: 640
+batch: 32                # 96 GB GPU: 64+ is fine for n
+patience: 20
+optimizer: auto
+cos_lr: true
+close_mosaic: 10
+cache: false             # 'ram' if the Kaggle VM has enough memory
+workers: 8
+# augmentation tuned for road scenes: no vertical flips, mild scale jitter
+fliplr: 0.5
+flipud: 0.0
+scale: 0.5
+mosaic: 1.0
+hsv_h: 0.015
+hsv_s: 0.6
+hsv_v: 0.4
+project: runs
+name: yolo26n_nav4

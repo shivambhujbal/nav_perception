@@ -1,0 +1,5 @@
+model,size_MB,latency_ms_p50,latency_ms_p90,pre_ms,infer_ms,post_ms,FPS,input,power_W,FPS_per_W,mAP50,mAP50_95,speedup,dmAP50_95,device
+y26n_pt_fp32,5.19,27.73,29.19,2.33,24.87,1.73,33.8,rect<=384x640,13.32,2.54,0.6463,0.373,1.00x,+0.0000,NVIDIA Jetson Orin NX Engineering Reference Developer Kit
+y26n_pt_fp16,5.19,28.59,30.16,2.34,26.43,1.8,32.0,rect<=384x640,12.36,2.59,0.6436,0.3689,0.97x,-0.0041,NVIDIA Jetson Orin NX Engineering Reference Developer Kit
+y26n_trt_fp16,7.79,6.69,7.94,2.1,2.54,1.65,146.7,384x640,14.26,10.29,0.623,0.3611,4.14x,-0.0119,NVIDIA Jetson Orin NX Engineering Reference Developer Kit
+y26n_trt_int8,5.48,6.29,7.62,2.09,2.19,1.63,155.8,384x640,13.35,11.67,0.6215,0.35,4.41x,-0.0230,NVIDIA Jetson Orin NX Engineering Reference Developer Kit

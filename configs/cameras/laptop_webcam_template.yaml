@@ -1,0 +1,9 @@
+# Laptop webcam: no datasheet, so either
+#   1) calibrate:  python scripts/calibrate_camera.py --images calib/*.jpg --height 0.75 --out configs/cameras/laptop_webcam.yaml
+#   2) or measure the FOV with a tape (see README "Camera parameters") and put it here.
+# Typical laptop webcams have HFOV 70-80 deg at 1280x720.
+reference_width: 1280
+reference_height: 720
+hfov_deg: 75        # REPLACE with the measured value
+height_m: 0.75      # lens above the floor when the laptop sits on a desk
+pitch_deg: 0.0

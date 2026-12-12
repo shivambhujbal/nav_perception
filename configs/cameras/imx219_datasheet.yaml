@@ -1,0 +1,12 @@
+# Sony IMX219 (Raspberry Pi Camera v2, common Jetson CSI camera) from the datasheet.
+# f_px = 3.04 mm / 0.00112 mm = 2714 px at the full 3280x2464 array
+# (cross-check: HFOV 62.2 deg -> 1640 / tan(31.1 deg) = 2719 px).
+# Valid for FULL-FOV modes only (3280x2464, 1640x1232 binned, or any resize of them).
+# Jetson nvarguscamerasrc 1920x1080 and 1280x720 modes CROP the sensor:
+# for those, calibrate (scripts/calibrate_camera.py) instead.
+reference_width: 3280
+reference_height: 2464
+focal_length_mm: 3.04
+pixel_size_um: 1.12
+height_m: 0.45      # MEASURE: lens centre above the floor/road
+pitch_deg: 0.0      # MEASURE: downward tilt (phone level app on the camera body)

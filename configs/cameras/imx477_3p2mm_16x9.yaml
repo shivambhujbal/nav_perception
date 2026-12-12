@@ -1,0 +1,25 @@
+# Sony IMX477 (Raspberry Pi HQ Camera) + Arducam 3.2 mm CS lens, 16:9 capture modes.
+# The Jetson IMX477 driver's 16:9 modes read a centred 3840x2160 window of the
+# 4056x3040 sensor; 1920x1080 is that window binned 2x2.
+# Cropping does not change the focal length in sensor pixels, so:
+# f_px = 3.2 mm / 0.00155 mm = 2064.5 px at 3840x2160
+#      -> 1032 px at 1920x1080, 688 px at 1280x720, 413 px at 768x432 (rescaled automatically).
+# VERIFY the mode list on your board (nvarguscamerasrc prints "GST_ARGUS: <w> x <h> ..." at start).
+# If a 16:9 mode reports a different full-resolution window, put that window's size
+# in reference_width/height below (fx stays 2064.5 for any centred, unbinned crop).
+# The 120 deg field of view comes from barrel distortion; it is modelled below, the
+# same as in imx477_3p2mm_4x3.yaml (the coefficients are per unit focal length, so a
+# centred crop keeps them).
+reference_width: 3840
+reference_height: 2160
+fx: 2064.5
+fy: 2064.5
+# Lens distortion, estimated from the two datasheet numbers (no calibration yet):
+# a distortion-free 3.2 mm lens would see 89 deg, the datasheet says 120 deg. A fisheye
+# model theta_d = theta * (1 + k1 * theta^2) with k1 = -0.0565 gives exactly 120 deg
+# across the 4056 px sensor at f = 3.2 mm, and matches the pinhole near the centre.
+# This is an estimate of the real lens: a chessboard calibration replaces it.
+dist_model: fisheye
+dist_coeffs: [-0.0565, 0.0, 0.0, 0.0]
+height_m: 1.46      # measured: lens centre 146 cm above the ground
+pitch_deg: 0.0      # measured: camera level (not tilted down)

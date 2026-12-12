@@ -1,0 +1,9 @@
+model,format,size_MB,gzip_MB,sparsity,latency_ms_p50,latency_ms_p90,pre_ms,infer_ms,post_ms,FPS,input,mAP50,mAP50_95,speedup,dmAP50_95,device
+y26n_fp32,.pt,5.19,4.62,,52.11,61.87,1.83,49.7,0.85,18.9,rect<=384x640,0.6463,0.373,1.00x,+0.0000,AMD Ryzen 5 7535U with Radeon Graphics
+y26n_ov_int8,openvino,3.15,2.1,,19.48,26.48,2.24,17.14,0.84,48.4,384x640,0.6159,0.3536,2.68x,-0.0194,AMD Ryzen 5 7535U with Radeon Graphics
+y26s_fp32,.pt,19.37,17.76,,88.12,107.95,1.75,88.24,0.81,11.0,rect<=384x640,0.7233,0.4495,1.00x,+0.0000,AMD Ryzen 5 7535U with Radeon Graphics
+y26s_ov_int8,openvino,9.95,7.91,,51.38,68.79,2.62,48.92,1.09,18.8,384x640,0.7071,0.4278,1.72x,-0.0217,AMD Ryzen 5 7535U with Radeon Graphics
+y26n_ft_fp32,.pt,5.2,4.63,,45.09,56.65,1.82,43.49,0.75,21.5,rect<=384x640,0.6225,0.3556,1.16x,-0.0174,AMD Ryzen 5 7535U with Radeon Graphics
+y26n_ft_ov_int8,openvino,3.15,2.1,,18.31,21.62,1.8,15.53,0.73,54.2,384x640,0.6031,0.3438,2.85x,-0.0292,AMD Ryzen 5 7535U with Radeon Graphics
+y26s_ft_fp32,.pt,19.37,17.77,,83.32,89.45,1.68,79.18,0.75,12.2,rect<=384x640,0.7071,0.4399,1.06x,-0.0096,AMD Ryzen 5 7535U with Radeon Graphics
+y26s_ft_ov_int8,openvino,9.95,7.91,,45.18,58.34,1.9,43.81,0.82,21.3,384x640,0.695,0.4181,1.95x,-0.0314,AMD Ryzen 5 7535U with Radeon Graphics

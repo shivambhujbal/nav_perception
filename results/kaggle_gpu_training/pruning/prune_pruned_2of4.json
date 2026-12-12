@@ -1,0 +1,8 @@
+{
+  "baseline": 0.44055971800068117,
+  "sparsity": 0.4999136359274542,
+  "pruned_no_finetune": 0.0017345993274406307,
+  "sparsity_after_finetune": 0.4999136359274542,
+  "pruned_finetuned": 0.41390977342321317,
+  "weights": "/kaggle/working/nav-perception/runs/detect/runs/finetune_pruned_2of4/weights/best.pt"
+}

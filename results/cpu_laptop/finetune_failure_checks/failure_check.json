@@ -1,0 +1,84 @@
+{
+  "cones": {
+    "y26n": {
+      "5%": 37,
+      "20%": 34,
+      "35%": 25,
+      "50%": 10,
+      "70%": 1
+    },
+    "y26n_ft": {
+      "5%": 37,
+      "20%": 39,
+      "35%": 38,
+      "50%": 39,
+      "70%": 36
+    },
+    "y26s": {
+      "5%": 38,
+      "20%": 37,
+      "35%": 21,
+      "50%": 7,
+      "70%": 0
+    },
+    "y26s_ft": {
+      "5%": 38,
+      "20%": 38,
+      "35%": 38,
+      "50%": 38,
+      "70%": 37
+    }
+  },
+  "signs": {
+    "y26n": {
+      "scenes with a false stop sign": 17,
+      "rate": 0.085
+    },
+    "y26n_ft": {
+      "scenes with a false stop sign": 0,
+      "rate": 0.0
+    },
+    "y26s": {
+      "scenes with a false stop sign": 17,
+      "rate": 0.085
+    },
+    "y26s_ft": {
+      "scenes with a false stop sign": 1,
+      "rate": 0.005
+    }
+  },
+  "video": {
+    "y26n": {
+      "frames sampled": 187,
+      "with person": 55,
+      "with barricade": 59,
+      "with both": 2,
+      "person score @frame 1714": 0.05,
+      "person score @frame 1869": 0.0
+    },
+    "y26n_ft": {
+      "frames sampled": 187,
+      "with person": 62,
+      "with barricade": 71,
+      "with both": 22,
+      "person score @frame 1714": 0.65,
+      "person score @frame 1869": 0.82
+    },
+    "y26s": {
+      "frames sampled": 187,
+      "with person": 70,
+      "with barricade": 25,
+      "with both": 7,
+      "person score @frame 1714": 0.62,
+      "person score @frame 1869": 0.0
+    },
+    "y26s_ft": {
+      "frames sampled": 187,
+      "with person": 66,
+      "with barricade": 71,
+      "with both": 22,
+      "person score @frame 1714": 0.79,
+      "person score @frame 1869": 0.82
+    }
+  }
+}

@@ -1,0 +1,78 @@
+# Add-on dataset for a targeted fine-tune (scripts/build_finetune.py -> datasets/nav4ft).
+# It fixes three failures measured on the track (see README "Fine-tune for the track"):
+#   1. people next to barricades are ignored -> the barricade sources never labelled people
+#   2. cones that fill the frame are missed  -> training cones are tiny (median 4.7 % of height)
+#   3. Indian barricades / track scenes       -> almost absent from the merged data
+# plus round speed-limit signs being called stop signs.
+# Paths are relative to `root`; nav4 is the base dataset the fine-tune also trains on.
+root: D:/Object_detection
+base: nav-perception/datasets/nav4
+output: nav-perception/datasets/nav4ft
+seed: 0
+max_side: 1280
+
+# 1. Fill in missing pedestrian (and stop-sign) labels in sources that never annotated them.
+relabel:
+  sources: [barrier_v1, barricade_v1, barricade_v2, steel_barrier, nsut]
+  model: kaggle_upload/weights/yolo26s.pt      # COCO-pretrained: unbiased person detector
+  classes: {person: [pedestrian, 0.50], stop sign: [stop_sign, 0.60]}
+  dedupe_iou: 0.5
+
+# 2. Close-up cones: zoom existing cone boxes until they fill 20-60 % of the frame.
+zoom_cones:
+  sources: [nuimages, abaja_iter1]
+  count: 3000
+  height_frac: [0.20, 0.60]
+  max_upscale: 2.5          # skip crops that would be blurrier than this
+  out_sizes: [[480, 640], [360, 640]]
+  min_visible: 0.6          # keep other boxes that stay >= 60 % inside the crop
+
+# 3. Your own track: frames from videos, pseudo-labelled by an ensemble.
+track:
+  every_s: 0.5              # one frame per half second ...
+  min_change: 3.0           # ... unless it is nearly identical to the previous one
+  videos:
+    - {path: C:/Users/shiva/OneDrive/Desktop/recording_1080p_017.mp4, split: train}
+    - {path: C:/Users/shiva/OneDrive/Desktop/recording_1080p_018.mp4, split: train}
+    - {path: C:/Users/shiva/OneDrive/Desktop/recording_1080p_020.mp4, split: train}
+    - {path: "D:/Object_detection/OD videos/WhatsApp Video 2026-07-17 at 9.22.08 AM (1).mp4", split: train}
+    - {path: C:/Users/shiva/OneDrive/Desktop/traffic_run_20260730_091601.mp4, split: train, every_s: 1.5, erase_overlays: true}
+    - {path: "D:/Object_detection/OD videos/WhatsApp Video 2026-07-17 at 9.22.08 AM.mp4", split: val}
+    - {path: "D:/Object_detection/OD videos/actual_track.mp4", split: test}
+  # per labeller: model class -> [our class, min confidence]; boxes are merged per class (NMS)
+  labelers:
+    - {model: kaggle_upload/weights/yolo26s.pt, classes: {person: [pedestrian, 0.45], stop sign: [stop_sign, 0.50]}}
+    - {model: nav-perception/results/cpu/weights/y26s.pt, classes: {barrier: [barrier, 0.45], cone: [cone, 0.45], pedestrian: [pedestrian, 0.55]}}
+    - {model: OD_Final/pt_files/best.pt, classes: {baricades: [barrier, 0.45], traffic_cones: [cone, 0.40]}}
+    - {model: OD_Final/pt_files/runs6-s.pt, classes: {baricades: [barrier, 0.50], traffic_cones: [cone, 0.40]}}
+  merge_iou: 0.55
+  uncertain_conf: 0.30      # a box between this and the threshold flags the frame for review
+
+# 3b. Objects every labeller misses in a near-static recording: draw the box once,
+#     template matching finds it in the other frames of that recording.
+templates:
+  - pattern: ft_track_traffic_run_20260730_091601_*.jpg
+    ref_image: ft_track_traffic_run_20260730_091601_002880.jpg
+    box: [130, 294, 198, 347]   # x1 y1 x2 y2 in the reference frame (640x480): red Sairam barricade
+    class: barrier
+    scales: [0.9, 1.0, 1.1]
+    threshold: 0.95          # true matches score 0.99; once the barricade is moved, wrong spots score ~0.86
+    drop_unmatched: true     # frames after it was moved would show an unlabelled barricade
+
+# 4. Copy-paste your barricade cut-outs (RGBA, from SAM) onto road and track backgrounds.
+paste_barricades:
+  crops: OD/OD/objects
+  aspect: [0.6, 2.2]        # w/h; wider crops usually hold several barricades in one box
+  count: 2500
+  per_image: [1, 3]
+  height_frac: [0.10, 0.55]
+  backgrounds: [bdd100k_neg, nuimages, track]
+  occlude_drop: 0.6         # drop a background box that ends up >= 60 % covered
+
+# 5. Hard negatives: round speed-limit signs pasted with NO label (not stop signs).
+paste_negatives:
+  crops: dataset_sign_3/train
+  count: 1200
+  per_image: [1, 3]
+  height_frac: [0.03, 0.15]
+  backgrounds: [bdd100k_neg, track]

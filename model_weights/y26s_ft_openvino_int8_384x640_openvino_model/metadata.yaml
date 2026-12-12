@@ -1,0 +1,27 @@
+description: Ultralytics YOLO26s model trained on /kaggle/working/nav-perception/runs/ft_lists/y26s_ft/data_merged.yaml
+author: Ultralytics
+date: "2026-12-11T22:29:24.038283+05:30"
+version: "8.4.233"
+license: AGPL-3.0 License (https://ultralytics.com/license)
+docs: https://docs.ultralytics.com
+stride: 32
+task: detect
+head: Detect
+batch: 1
+imgsz:
+- 384
+- 640
+names:
+  0: cone
+  1: barrier
+  2: stop_sign
+  3: pedestrian
+args:
+  data: D:\Object_detection\nav-perception\datasets\nav4\data.yaml
+  batch: 1
+  fraction: 0.25
+  quantize: 8
+  nms: null
+  dynamic: false
+channels: 3
+end2end: false

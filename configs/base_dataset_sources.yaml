@@ -1,0 +1,99 @@
+# Sources merged by scripts/build_dataset.py into one 4-class YOLO dataset
+# (cone, barrier, stop_sign, pedestrian).
+# require_any: only keep images that contain one of these classes (other mapped
+#   classes in those images are still labelled).
+# Paths are relative to `root` (override with --root).
+# Every source maps its own class names onto the target classes in detection_classes.yaml.
+root: D:/Object_detection
+
+output: datasets/nav4          # relative to the repo, or absolute
+max_side: 1280                 # resize copied images (0 = keep); labels are normalised so unaffected
+link: copy                     # copy | hardlink (hardlink: fast, no extra space, same drive only, no resize)
+min_box_px: 8                  # drop boxes smaller than this (in original pixels, on the shorter box side)
+val_fraction: 0.1              # used only for sources that do not ship their own split
+test_fraction: 0.1
+seed: 0
+
+sources:
+  - type: nuimages             # cones + barriers, front/side cameras
+    name: nuimages
+    path: Nulmages
+    versions: {v1.0-train: train, v1.0-val: val}
+    classes:
+      movable_object.trafficcone: cone
+      movable_object.barrier: barrier
+      human.pedestrian.adult: pedestrian
+      human.pedestrian.child: pedestrian
+      human.pedestrian.construction_worker: pedestrian
+      human.pedestrian.police_officer: pedestrian
+    require_any: [cone, barrier]   # nuImages is our cone/barrier source; pedestrians come along
+    cameras: [CAM_FRONT, CAM_FRONT_LEFT, CAM_FRONT_RIGHT]
+    max_images: 9000
+
+  - type: coco                 # Argoverse-HD: real stop signs, video frames
+    name: argoverse_hd
+    path: Agroverse/Argoverse-HD/annotations
+    image_root: Agroverse/Argoverse-1.1/tracking
+    files: {train.json: train, val.json: val}
+    classes: {stop_sign: stop_sign, person: pedestrian}
+    require_any: [stop_sign]
+    frame_stride: 1            # every frame: stop signs are our rarest class (near-duplicates, but more boxes)
+    max_images: 8000
+
+  - type: yolo                 # our ABAJA merged set (Indian roads, same domain as the robot)
+    name: abaja_iter1
+    path: dataset_2_Iteration_1
+    splits: {train: train, val: val}
+    classes: {baricades: barrier, traffic_cones: cone, pedestrian: pedestrian}
+    max_images: 6000
+
+  - type: yolo
+    name: barricade_v1
+    path: Barricades/barricade.v1i.yolo26
+    splits: {train: train, test: test}
+    classes: {barricade: barrier}
+  - type: yolo
+    name: barricade_v2
+    path: Barricades/barricade.v2i.yolo26
+    splits: {train: train, test: test}
+    classes: {barricade: barrier}
+  - type: yolo
+    name: barrier_v1
+    path: Barricades/barrier.v1i.yolo26
+    splits: {train: train, valid: val}
+    classes: {barrier: barrier}
+  - type: yolo
+    name: steel_barrier
+    path: Barricades/Steel_barrier.v2i.yolo26
+    splits: {train: train, valid: val, test: test}
+    classes: {Steel-barrier: barrier}
+  - type: yolo
+    name: nsut
+    path: Barricades/NSUT
+    splits: {train: train, valid: val, test: test}
+    classes: {barricade: barrier, person: pedestrian}
+
+  - type: bdd                  # BDD100K pedestrians (ids from our cocoToYOLO.py: 6 = person)
+    name: bdd100k_ped
+    path: BDD100k
+    class_ids: {6: pedestrian}
+    exclude_ids: [9]           # skip frames with a "traffic sign" box (could be an unlabelled stop sign)
+    max_images: 4000
+
+  # COCO 2017 stop-sign images (varied, real-world) fetched by scripts/fetch_coco_stop.py
+  - type: coco
+    name: coco_stop
+    path: COCO_stop/annotations
+    image_root: COCO_stop
+    image_subdir: {stop_train2017.json: train2017, stop_val2017.json: val2017}
+    files: {stop_train2017.json: train, stop_val2017.json: val}
+    classes: {stop sign: stop_sign, person: pedestrian}
+    require_any: [stop_sign]
+
+  - type: bdd_negatives        # BDD100K background images (no labels written)
+    name: bdd100k_neg
+    path: BDD100k
+    # Keep only images with no "traffic sign" (9) and no "person" (6) box, so an
+    # unlabelled stop sign or pedestrian is unlikely.
+    exclude_class_ids: [6, 9]
+    fraction_of_total: 0.08    # share of the final dataset that is pure background

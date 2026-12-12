@@ -1,0 +1,10 @@
+ultralytics==8.4.233    # YOLO26; tested version (uses `quantize`, not half/int8)
+opencv-python>=4.8
+numpy
+pyyaml
+tqdm
+onnx
+onnxruntime            # CPU benchmarking of ONNX
+openvino>=2024.0       # CPU INT8 export
+nncf                   # OpenVINO INT8 calibration
+pytest

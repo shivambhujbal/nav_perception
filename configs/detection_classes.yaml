@@ -1,0 +1,40 @@
+# Target classes for the detector, in YOLO class-id order.
+# real_size_m: physical size used by the pinhole distance model.
+#   dim: which box dimension to use ("height" or "width").
+#   Stop signs use width: the octagon is a regular shape and the pole is
+#   never inside the box width, while box height can include part of the pole.
+# size_rel_sigma: how much the real size varies within the class (1-sigma, relative);
+#   larger -> the fusion trusts the ground-plane estimate more.
+# on_ground: object rests on the road -> the ground-plane estimate is also valid.
+# aliases: class names from other models/datasets that mean the same thing
+#   (lets e.g. a COCO-pretrained yolov8n be used for the stop-sign demo).
+classes:
+  - name: cone
+    display: Cone
+    real_size_m: 0.70        # standard road cone (small cones are 0.45 m)
+    dim: height
+    size_rel_sigma: 0.15
+    on_ground: true
+    aliases: [traffic_cone, traffic_cones, trafficcone, movable_object.trafficcone]
+  - name: barrier
+    display: Barrier
+    real_size_m: 1.00        # typical barricade / water-filled barrier height
+    dim: height
+    size_rel_sigma: 0.15
+    on_ground: true
+    aliases: [barricade, baricades, barricades, steel-barrier, movable_object.barrier]
+  - name: stop_sign
+    display: Stop Sign
+    real_size_m: 0.75        # octagon width (US 30 in = 0.76 m, IRC 67 = 0.75 m)
+    dim: width
+    size_rel_sigma: 0.05     # sign sizes are standardised
+    on_ground: false
+    aliases: [stop sign, stop-sign, stop_sign, stopsign]
+  - name: pedestrian
+    display: Pedestrian
+    real_size_m: 1.70        # adult standing height (children shorter -> read too far; ground-plane helps)
+    dim: height
+    size_rel_sigma: 0.10
+    on_ground: true          # feet = contact point
+    aliases: [person, pedestrians, human.pedestrian.adult, human.pedestrian.child,
+              human.pedestrian.construction_worker, human.pedestrian.police_officer]

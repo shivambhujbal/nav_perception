@@ -1,0 +1,81 @@
+{
+  "device": {
+    "device": "NVIDIA Jetson Orin NX Engineering Reference Developer Kit",
+    "l4t": "R36 (release)",
+    "power_mode": "MAXN",
+    "python": "3.10.12",
+    "torch": "2.11.0",
+    "cuda": "12.6",
+    "cuda_available": true,
+    "tensorrt": "10.3.0",
+    "ultralytics": "8.4.233"
+  },
+  "rows": [
+    {
+      "model": "y26n_ft_trt_fp16",
+      "size_MB": 7.79,
+      "latency_ms_p50": 17.37,
+      "latency_ms_p90": 20.98,
+      "pre_ms": 5.77,
+      "infer_ms": 7.07,
+      "post_ms": 3.57,
+      "FPS": 56.9,
+      "input": "384x640",
+      "power_W": 6.88,
+      "FPS_per_W": 8.27,
+      "mAP50": 0.6074,
+      "mAP50_95": 0.349,
+      "per_class": {
+        "cone": 0.4414,
+        "barrier": 0.4359,
+        "stop_sign": 0.2467,
+        "pedestrian": 0.2722
+      }
+    },
+    {
+      "model": "y26n_ft_trt_int8",
+      "size_MB": 5.43,
+      "latency_ms_p50": 16.13,
+      "latency_ms_p90": 18.98,
+      "pre_ms": 5.58,
+      "infer_ms": 5.94,
+      "post_ms": 3.51,
+      "FPS": 61.9,
+      "input": "384x640",
+      "power_W": 6.69,
+      "FPS_per_W": 9.25,
+      "mAP50": 0.6081,
+      "mAP50_95": 0.34,
+      "per_class": {
+        "cone": 0.4223,
+        "barrier": 0.4188,
+        "stop_sign": 0.2546,
+        "pedestrian": 0.2642
+      }
+    }
+  ],
+  "sparsity": [],
+  "pipeline": {
+    "y26n_ft_trt_fp16": {
+      "frames": 980,
+      "resolution": "832x464",
+      "input": "384x640",
+      "decode_ms": 0.98,
+      "detect_ms": 18.25,
+      "distance_ms": 0.07,
+      "draw_ms": 0.1,
+      "total_ms": 19.42,
+      "pipeline_FPS": 51.5,
+      "detector_only_FPS": 54.8,
+      "detections": {
+        "Barrier": 489,
+        "Pedestrian": 58
+      },
+      "median_distance_m": {
+        "Barrier": 8.4,
+        "Pedestrian": 30.4
+      },
+      "power_W": 7.01
+    }
+  }
+}

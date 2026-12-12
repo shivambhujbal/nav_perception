@@ -1,0 +1,26 @@
+# Pinhole camera model used for distance estimation.
+# Intrinsics are given at the reference resolution below and are rescaled
+# automatically to whatever frame size is fed in.
+# Default values: nuImages CAM_FRONT, median over all front-camera calibrations
+# in calibrated_sensor.json (fx 1267-1284, cy 415-488 across vehicles).
+# For the real robot camera, run scripts/calibrate_camera.py and replace this file.
+reference_width: 1600
+reference_height: 900
+fx: 1280.3
+fy: 1280.3
+cx: 820.1
+cy: 471.5
+# Without a calibration, use the sensor datasheet instead of fx/fy (delete fx..cy).
+# Option A: lens focal length and pixel pitch -> f_px = f_mm / (pixel_um / 1000).
+#   reference_width/height must then be the FULL active pixel array of the sensor,
+#   and the capture mode must use the full field of view (scaled/binned, not cropped).
+#   e.g. Sony IMX219 (Raspberry Pi Cam v2 / Jetson CSI): 3280x2464, 1.12 um, 3.04 mm
+# focal_length_mm: 3.04
+# pixel_size_um: 1.12
+# Option B: horizontal field of view in degrees -> f_px = (W/2) / tan(HFOV/2)
+# hfov_deg: 62.2
+# cx, cy default to the image centre when omitted.
+# See configs/cameras/ for ready-made files.
+# Mounting (needed only for the ground-plane estimate)
+height_m: 1.51      # camera height above the road
+pitch_deg: 0.0      # positive = tilted down

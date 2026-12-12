@@ -1,0 +1,91 @@
+[source] nuimages (nuimages)
+  -> 9000 images
+[source] argoverse_hd (coco)
+  -> 6447 images
+[source] abaja_iter1 (yolo)
+  -> 4178 images
+[source] barricade_v1 (yolo)
+  -> 70 images
+[source] barricade_v2 (yolo)
+  -> 70 images
+[source] barrier_v1 (yolo)
+  -> 3031 images
+[source] steel_barrier (yolo)
+  -> 186 images
+[source] nsut (yolo)
+  -> 947 images
+[source] bdd100k_ped (bdd)
+  -> 3238 images
+[source] coco_stop (coco)
+  -> 1746 images
+[source] bdd100k_neg (background) wanting ~2514
+  -> 2828 images
+{
+  "train": {
+    "images": 26330,
+    "background": 2514,
+    "instances": {
+      "pedestrian": 52683,
+      "cone": 30599,
+      "barrier": 37737,
+      "stop_sign": 7237
+    },
+    "sources": {
+      "nuimages": 7200,
+      "argoverse_hd": 4710,
+      "abaja_iter1": 3627,
+      "barricade_v1": 63,
+      "barricade_v2": 63,
+      "barrier_v1": 2640,
+      "steel_barrier": 125,
+      "nsut": 853,
+      "bdd100k_ped": 2855,
+      "coco_stop": 1680,
+      "bdd100k_neg": 2514
+    }
+  },
+  "test": {
+    "images": 2978,
+    "background": 162,
+    "instances": {
+      "pedestrian": 4824,
+      "barrier": 4650,
+      "cone": 2866,
+      "stop_sign": 1237
+    },
+    "sources": {
+      "nuimages": 898,
+      "argoverse_hd": 1104,
+      "abaja_iter1": 284,
+      "barricade_v1": 7,
+      "barricade_v2": 7,
+      "barrier_v1": 192,
+      "steel_barrier": 39,
+      "nsut": 58,
+      "bdd100k_ped": 197,
+      "coco_stop": 30,
+      "bdd100k_neg": 162
+    }
+  },
+  "val": {
+    "images": 2433,
+    "background": 152,
+    "instances": {
+      "barrier": 3622,
+      "cone": 4477,
+      "pedestrian": 5370,
+      "stop_sign": 670
+    },
+    "sources": {
+      "nuimages": 902,
+      "argoverse_hd": 633,
+      "abaja_iter1": 267,
+      "barrier_v1": 199,
+      "steel_barrier": 22,
+      "nsut": 36,
+      "bdd100k_ped": 186,
+      "coco_stop": 36,
+      "bdd100k_neg": 152
+    }
+  }
+}

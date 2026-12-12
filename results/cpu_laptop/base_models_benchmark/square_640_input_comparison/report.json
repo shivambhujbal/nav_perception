@@ -1,0 +1,331 @@
+{
+  "system": {
+    "cpu": "AMD Ryzen 5 7535U with Radeon Graphics",
+    "logical_cores": 12,
+    "torch_threads": 6,
+    "os": "Windows 11",
+    "python": "3.12.6",
+    "torch": "2.7.0+cpu",
+    "ultralytics": "8.4.233",
+    "onnxruntime": "1.22.1",
+    "openvino": "2026.5.1-23908-ab249a03430-releases/2026/5.1"
+  },
+  "variants": [
+    {
+      "model": "y26n_fp32",
+      "description": "YOLO26n PyTorch FP32 (baseline)",
+      "format": ".pt",
+      "size_MB": 5.19,
+      "gzip_MB": 4.62,
+      "sparsity": "",
+      "latency_ms_p50": 36.91,
+      "latency_ms_p90": 43.32,
+      "pre_ms": 1.12,
+      "infer_ms": 36.1,
+      "post_ms": 0.62,
+      "FPS": 26.2,
+      "mAP50": 0.6522,
+      "mAP50_95": 0.3795,
+      "speedup": "1.00x",
+      "dmAP50_95": "+0.0000"
+    },
+    {
+      "model": "y26n_onnx",
+      "description": "YOLO26n ONNX Runtime FP32",
+      "format": ".onnx",
+      "size_MB": 9.4,
+      "gzip_MB": 8.17,
+      "sparsity": "",
+      "latency_ms_p50": 39.7,
+      "latency_ms_p90": 41.42,
+      "pre_ms": 2.73,
+      "infer_ms": 35.84,
+      "post_ms": 0.8,
+      "FPS": 25.1,
+      "mAP50": 0.6406,
+      "mAP50_95": 0.3727,
+      "speedup": "0.93x",
+      "dmAP50_95": "-0.0068"
+    },
+    {
+      "model": "y26n_ov_fp32",
+      "description": "YOLO26n OpenVINO FP32",
+      "format": "openvino",
+      "size_MB": 9.56,
+      "gzip_MB": 8.17,
+      "sparsity": "",
+      "latency_ms_p50": 42.8,
+      "latency_ms_p90": 53.91,
+      "pre_ms": 2.38,
+      "infer_ms": 40.8,
+      "post_ms": 0.87,
+      "FPS": 22.5,
+      "mAP50": 0.6406,
+      "mAP50_95": 0.3727,
+      "speedup": "0.86x",
+      "dmAP50_95": "-0.0068"
+    },
+    {
+      "model": "y26n_ov_int8",
+      "description": "YOLO26n OpenVINO INT8 (post-training quant.)",
+      "format": "openvino",
+      "size_MB": 3.19,
+      "gzip_MB": 2.1,
+      "sparsity": "",
+      "latency_ms_p50": 31.64,
+      "latency_ms_p90": 45.3,
+      "pre_ms": 4.19,
+      "infer_ms": 28.13,
+      "post_ms": 1.14,
+      "FPS": 29.4,
+      "mAP50": 0.6352,
+      "mAP50_95": 0.365,
+      "speedup": "1.17x",
+      "dmAP50_95": "-0.0145"
+    },
+    {
+      "model": "y26n_prune30",
+      "description": "YOLO26n 30% unstructured pruned + fine-tuned",
+      "format": ".pt",
+      "size_MB": 5.18,
+      "gzip_MB": 3.92,
+      "sparsity": "30%",
+      "latency_ms_p50": 44.16,
+      "latency_ms_p90": 49.19,
+      "pre_ms": 1.34,
+      "infer_ms": 42.51,
+      "post_ms": 0.76,
+      "FPS": 22.2,
+      "mAP50": 0.6478,
+      "mAP50_95": 0.3726,
+      "speedup": "0.84x",
+      "dmAP50_95": "-0.0069"
+    },
+    {
+      "model": "y26n_2of4",
+      "description": "YOLO26n 2:4 sparse + fine-tuned",
+      "format": ".pt",
+      "size_MB": 5.18,
+      "gzip_MB": 3.3,
+      "sparsity": "50%",
+      "latency_ms_p50": 43.34,
+      "latency_ms_p90": 48.04,
+      "pre_ms": 1.33,
+      "infer_ms": 41.85,
+      "post_ms": 0.75,
+      "FPS": 22.5,
+      "mAP50": 0.6378,
+      "mAP50_95": 0.3524,
+      "speedup": "0.85x",
+      "dmAP50_95": "-0.0271"
+    },
+    {
+      "model": "y26s_fp32",
+      "description": "YOLO26s PyTorch FP32 (baseline)",
+      "format": ".pt",
+      "size_MB": 19.37,
+      "gzip_MB": 17.76,
+      "sparsity": "",
+      "latency_ms_p50": 88.12,
+      "latency_ms_p90": 118.69,
+      "pre_ms": 1.36,
+      "infer_ms": 89.13,
+      "post_ms": 0.8,
+      "FPS": 10.9,
+      "mAP50": 0.7281,
+      "mAP50_95": 0.4532,
+      "speedup": "1.00x",
+      "dmAP50_95": "+0.0000"
+    },
+    {
+      "model": "y26s_ov_int8",
+      "description": "YOLO26s OpenVINO INT8 (post-training quant.)",
+      "format": "openvino",
+      "size_MB": 9.99,
+      "gzip_MB": 7.91,
+      "sparsity": "",
+      "latency_ms_p50": 69.64,
+      "latency_ms_p90": 80.0,
+      "pre_ms": 2.44,
+      "infer_ms": 67.22,
+      "post_ms": 0.92,
+      "FPS": 14.1,
+      "mAP50": 0.7218,
+      "mAP50_95": 0.4431,
+      "speedup": "1.27x",
+      "dmAP50_95": "-0.0101"
+    }
+  ],
+  "per_class": {
+    "y26n_fp32": {
+      "cone": 0.4564,
+      "barrier": 0.442,
+      "stop_sign": 0.3215,
+      "pedestrian": 0.298
+    },
+    "y26n_onnx": {
+      "cone": 0.4577,
+      "barrier": 0.4314,
+      "stop_sign": 0.301,
+      "pedestrian": 0.3008
+    },
+    "y26n_ov_fp32": {
+      "cone": 0.4577,
+      "barrier": 0.4314,
+      "stop_sign": 0.301,
+      "pedestrian": 0.3008
+    },
+    "y26n_ov_int8": {
+      "cone": 0.4481,
+      "barrier": 0.4247,
+      "stop_sign": 0.2885,
+      "pedestrian": 0.2986
+    },
+    "y26n_prune30": {
+      "cone": 0.4495,
+      "barrier": 0.4315,
+      "stop_sign": 0.3143,
+      "pedestrian": 0.2949
+    },
+    "y26n_2of4": {
+      "cone": 0.4247,
+      "barrier": 0.4096,
+      "stop_sign": 0.2965,
+      "pedestrian": 0.2787
+    },
+    "y26s_fp32": {
+      "cone": 0.515,
+      "barrier": 0.4918,
+      "stop_sign": 0.4468,
+      "pedestrian": 0.3592
+    },
+    "y26s_ov_int8": {
+      "cone": 0.5009,
+      "barrier": 0.4815,
+      "stop_sign": 0.4347,
+      "pedestrian": 0.3555
+    }
+  },
+  "gpu_vs_cpu": [
+    {
+      "model": "y26n_fp32",
+      "GPU": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "GPU_latency_ms": "3.68",
+      "GPU_FPS": "269.5",
+      "CPU_variant": "y26n_fp32",
+      "CPU_latency_ms": 36.91,
+      "CPU_FPS": 26.2,
+      "GPU_speedup": 10.0
+    },
+    {
+      "model": "",
+      "GPU": "",
+      "GPU_latency_ms": "",
+      "GPU_FPS": "",
+      "CPU_variant": "y26n_ov_int8",
+      "CPU_latency_ms": 31.64,
+      "CPU_FPS": 29.4,
+      "GPU_speedup": 8.6
+    },
+    {
+      "model": "y26s_fp32",
+      "GPU": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "GPU_latency_ms": "3.78",
+      "GPU_FPS": "263.2",
+      "CPU_variant": "y26s_fp32",
+      "CPU_latency_ms": 88.12,
+      "CPU_FPS": 10.9,
+      "GPU_speedup": 23.3
+    },
+    {
+      "model": "",
+      "GPU": "",
+      "GPU_latency_ms": "",
+      "GPU_FPS": "",
+      "CPU_variant": "y26s_ov_int8",
+      "CPU_latency_ms": 69.64,
+      "CPU_FPS": 14.1,
+      "GPU_speedup": 18.4
+    },
+    {
+      "model": "y26n_fp16",
+      "GPU": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "GPU_latency_ms": "3.82",
+      "GPU_FPS": "248.6",
+      "CPU_variant": "y26n_fp32",
+      "CPU_latency_ms": 36.91,
+      "CPU_FPS": 26.2,
+      "GPU_speedup": 9.7
+    },
+    {
+      "model": "y26s_fp16",
+      "GPU": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "GPU_latency_ms": "3.91",
+      "GPU_FPS": "248.4",
+      "CPU_variant": "y26s_fp32",
+      "CPU_latency_ms": 88.12,
+      "CPU_FPS": 10.9,
+      "GPU_speedup": 22.5
+    }
+  ],
+  "pruning": [
+    {
+      "run": "pruned_2of4",
+      "sparsity": "50.0%",
+      "val_mAP50_95_baseline": 0.4406,
+      "after_pruning": 0.0017,
+      "after_fine_tune": 0.4139,
+      "delta": -0.0266
+    },
+    {
+      "run": "pruned_unstructured_30",
+      "sparsity": "30.0%",
+      "val_mAP50_95_baseline": 0.4406,
+      "after_pruning": 0.4352,
+      "after_fine_tune": 0.4351,
+      "delta": -0.0055
+    }
+  ],
+  "pipeline": {
+    "y26n_fp32": {
+      "frames": 590,
+      "resolution": "640x480",
+      "decode_ms": 0.55,
+      "detect_ms": 47.86,
+      "distance_ms": 0.06,
+      "draw_ms": 0.24,
+      "total_ms": 48.72,
+      "pipeline_FPS": 20.5,
+      "detector_only_FPS": 20.9,
+      "detections": {
+        "Pedestrian": 526,
+        "Stop Sign": 753
+      },
+      "median_distance_m": {
+        "Pedestrian": 14.8,
+        "Stop Sign": 25.9
+      }
+    },
+    "y26n_ov_int8": {
+      "frames": 590,
+      "resolution": "640x480",
+      "decode_ms": 0.44,
+      "detect_ms": 28.7,
+      "distance_ms": 0.06,
+      "draw_ms": 0.14,
+      "total_ms": 29.36,
+      "pipeline_FPS": 34.1,
+      "detector_only_FPS": 34.8,
+      "detections": {
+        "Barrier": 138,
+        "Pedestrian": 637,
+        "Stop Sign": 802
+      },
+      "median_distance_m": {
+        "Barrier": 11.4,
+        "Pedestrian": 14.8,
+        "Stop Sign": 21.1
+      }
+    }
+  }
+}

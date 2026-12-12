@@ -1,0 +1,28 @@
+
+=== relabel ===
+  -> {'images': 4304, 'added': 2055, 'images_changed': 1101}  (659s)
+
+=== zoom ===
+  -> 3000  (268s)
+
+=== track ===
+  recording_1080p_017.mp4: 64 frames -> train
+  recording_1080p_018.mp4: 7 frames -> train
+  recording_1080p_020.mp4: 108 frames -> train
+  recording_1080p_013.mp4: 10 frames -> train
+  WhatsApp Video 2026-07-17 at 9.22.08 AM (1).mp4: 63 frames -> train
+  traffic_run_20260730_091601.mp4: 151 frames -> train
+  WhatsApp Video 2026-07-17 at 9.22.08 AM.mp4: 58 frames -> val
+  actual_track.mp4: 63 frames -> test
+  -> {'recording_1080p_017.mp4 -> train': 64, 'recording_1080p_018.mp4 -> train': 7, 'recording_1080p_020.mp4 -> train': 108, 'recording_1080p_013.mp4 -> train': 10, 'WhatsApp Video 2026-07-17 at 9.22.08 AM (1).mp4 -> train': 63, 'traffic_run_20260730_091601.mp4 -> train': 151, 'WhatsApp Video 2026-07-17 at 9.22.08 AM.mp4 -> val': 58, 'actual_track.mp4 -> test': 63, 'flagged_for_review': 308}  (210s)
+  1128 barricade cut-outs
+
+=== paste ===
+  -> 2500  (217s)
+  4000 sign cut-outs
+
+=== negatives ===
+  -> 1200  (32s)
+
+images per split: {'train': 10847, 'val': 315, 'test': 366}
+[saved] D:\Object_detection\nav-perception\datasets\nav4ft  (contact sheets in D:\Object_detection\nav-perception\datasets\nav4ft\review)
